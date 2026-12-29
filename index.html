@@ -5,921 +5,457 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Catálogo</title>
   <style>
-    /* =========================================================
-       VARIABLES DE TEMA — OSCURO (POR DEFECTO) Y CLARO
-       ========================================================= */
     :root {
       --bg-base: #06070a;
       --bg-mid: #0d1017;
       --bg-end: #141923;
       --bg-solid: #0a0c12;
-      --surface: rgba(255, 255, 255, 0.045);
-      --surface-alt: rgba(255, 255, 255, 0.085);
-      --border: rgba(255, 255, 255, 0.09);
-      --ink: #F3F4F6;
-      --muted: #94A3B8;
-      --accent: #2563EB;
-      --accent-hover: #1D4ED8;
-      --accent-text: #60A5FA;
-      --ok: #22C55E;
-      --warn: #F59E0B;
-      --danger: #EF4444;
-      --pro-bg: linear-gradient(120deg, #FFD54F, #FFB300, #FFF176, #FFA000);
-      --pro-ink: #1A1402;
-      --header-bg: rgba(10, 12, 18, 0.88);
-      --nav-bg: rgba(10, 12, 18, 0.94);
-      --drawer-bg: #0c0f15;
-      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-alt: rgba(255, 255, 255, 0.07);
+      --text: #f3f6fb;
+      --muted: #9aa4b8;
+      --line: rgba(255, 255, 255, 0.12);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.18);
+      --gold: #f59e0b;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --glow-a: rgba(37, 99, 235, 0.16);
+      --glow-b: rgba(148, 163, 184, 0.08);
     }
 
-    body[data-theme="light"] {
-      --bg-base: #FFFFFF;
-      --bg-mid: #FFFFFF;
-      --bg-end: #FFFFFF;
-      --bg-solid: #FFFFFF;
-      --surface: #F3F4F6;
-      --surface-alt: #E5E7EB;
-      --border: #E5E7EB;
-      --ink: #111827;
-      --muted: #6B7280;
-      --accent: #2563EB;
-      --accent-hover: #1D4ED8;
-      --accent-text: #2563EB;
-      --ok: #16A34A;
-      --warn: #D97706;
-      --danger: #DC2626;
-      --header-bg: rgba(255, 255, 255, 0.94);
-      --nav-bg: rgba(255, 255, 255, 0.96);
-      --drawer-bg: #FFFFFF;
+    body.light {
+      --bg-base: #ffffff;
+      --bg-mid: #f8fafc;
+      --bg-end: #eef2f7;
+      --bg-solid: #ffffff;
+      --surface: rgba(15, 23, 42, 0.03);
+      --surface-alt: rgba(15, 23, 42, 0.06);
+      --text: #0f172a;
+      --muted: #475569;
+      --line: rgba(15, 23, 42, 0.12);
+      --glow-a: rgba(37, 99, 235, 0.08);
+      --glow-b: rgba(15, 23, 42, 0.04);
     }
 
-    /* =========================================================
-       RESET Y BASE
-       ========================================================= */
-    * {
-      box-sizing: border-box;
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
+      min-height: 100dvh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(620px 380px at 15% -5%, var(--glow-a), transparent 70%),
+        radial-gradient(520px 340px at 92% 18%, var(--glow-b), transparent 72%),
+        linear-gradient(175deg, var(--bg-base) 0%, var(--bg-mid) 55%, var(--bg-end) 100%);
+      overflow-x: hidden;
     }
 
-    html {
-      min-height: 100%;
-      background-color: var(--bg-base);
+    .app {
+      max-width: 540px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 18px 18px 92px;
     }
 
-    body {
-      min-height: 100vh;
-      font-family: var(--font);
-      font-size: 15px;
-      line-height: 1.45;
-      color: var(--ink);
-      background-color: var(--bg-base);
-      background-image:
-        radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.14), transparent 42%),
-        radial-gradient(circle at 85% 32%, rgba(148, 163, 184, 0.08), transparent 45%),
-        linear-gradient(165deg, var(--bg-base) 0%, var(--bg-mid) 52%, var(--bg-end) 100%);
-      background-attachment: fixed;
-      display: flex;
-      justify-content: center;
-      -webkit-font-smoothing: antialiased;
-      overscroll-behavior-y: none;
-    }
-
-    body[data-theme="light"] {
-      background-image: none;
-      background-color: #FFFFFF;
-    }
-
-    svg {
-      display: block;
-      flex-shrink: 0;
-    }
-
-    button, input, textarea, select {
-      font-family: inherit;
-      font-size: inherit;
-      color: inherit;
-      border: none;
-      outline: none;
-      background: none;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    button:active {
-      opacity: 0.72;
-    }
-
-    .hidden {
-      display: none !important;
-      pointer-events: none !important;
-    }
-
-    /* =========================================================
-       CONTENEDOR PRINCIPAL
-       ========================================================= */
-    .app-shell {
-      width: 100%;
-      max-width: 480px;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-
-    /* =========================================================
-       HEADER SUPERIOR
-       ========================================================= */
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      height: 58px;
-      padding: 0 16px;
-      background-color: var(--header-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
     }
 
-    .header-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .header-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      object-fit: cover;
-      background-color: var(--surface);
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent); color: #fff;
+      display: grid; place-items: center; font-weight: 800; font-size: 16px;
       flex-shrink: 0;
     }
+    .brand-title { font-size: 18px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .header-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    @keyframes proGradMove {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes proCrownTilt {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      35% { transform: translateY(-1px) rotate(-6deg); }
-      70% { transform: translateY(-1px) rotate(6deg); }
-    }
-
-    .pro-badge-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--pro-bg);
-      background-size: 260% 260%;
-      color: var(--pro-ink);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-      animation: proGradMove 4.5s ease infinite;
-    }
-
-    .pro-badge-btn svg {
-      animation: proCrownTilt 2.8s ease-in-out infinite;
+    .icon-btn, .btn, .pill {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .icon-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      color: var(--ink);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 36px; height: 36px; border-radius: 999px;
+      display: grid; place-items: center;
     }
 
-    /* =========================================================
-       TOAST
-       ========================================================= */
-    .toast {
-      position: fixed;
-      top: 70px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 120;
-      background-color: var(--ink);
-      color: var(--bg-solid);
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      pointer-events: none;
-    }
+    .btn { padding: 10px 14px; border-radius: 999px; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-ghost { background: var(--surface); }
+    .btn-danger { border-color: rgba(239,68,68,0.45); color: #fca5a5; }
+    body.light .btn-danger { color: #b91c1c; }
 
-    /* =========================================================
-       MAIN
-       ========================================================= */
-    .app-main {
-      flex: 1;
-      padding-bottom: 84px;
+    .pro-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+      color: #fef3c7;
+      background: linear-gradient(120deg, #b45309, #f59e0b, #fbbf24, #b45309);
+      background-size: 220% 100%;
+      animation: shine 4s linear infinite;
     }
+    @keyframes shine { 0% { background-position: 0% 50%; } 100% { background-position: 220% 50%; } }
 
-    .view-pad {
-      padding: 20px 16px 32px;
-    }
-
-    .page-title {
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-
-    .page-sub {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 4px;
-      margin-bottom: 22px;
-    }
-
-    /* =========================================================
-       INPUTS Y BOTONES (SIN RECUADROS)
-       ========================================================= */
-    .underline-input,
-    .underline-textarea,
-    .underline-select {
+    .search-row { margin-top: 14px; }
+    .input, .textarea, .select {
       width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--line);
       background: transparent;
-      color: var(--ink);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 0;
+      color: var(--text);
+      padding: 11px 2px;
       font-size: 15px;
-      border-radius: 0;
-      transition: border-color 0.15s ease;
-    }
-
-    .underline-select option {
-      background-color: var(--drawer-bg);
-      color: var(--ink);
-    }
-
-    .underline-input::placeholder,
-    .underline-textarea::placeholder {
-      color: var(--muted);
-    }
-
-    .underline-input:focus,
-    .underline-textarea:focus,
-    .underline-select:focus {
-      border-bottom-color: var(--accent);
-    }
-
-    .underline-input:disabled,
-    .underline-textarea:disabled,
-    .underline-select:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .underline-textarea {
-      resize: none;
-      line-height: 1.45;
-      font-size: 14px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    .label-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-
-    .form-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .btn-primary {
-      width: 100%;
-      height: 46px;
-      border-radius: 8px;
-      background-color: var(--accent);
-      color: #FFFFFF;
-      font-size: 15px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-primary:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      height: 44px;
-      border-radius: 8px;
-      background-color: var(--surface);
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-ghost {
-      width: 100%;
-      padding: 10px 0;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .btn-inline {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent-text);
-      padding: 4px 0;
-      flex-shrink: 0;
-    }
-
-    .btn-inline.danger {
-      color: var(--danger);
-    }
-
-    .btn-inline.ok {
-      color: var(--ok);
-    }
-
-    /* =========================================================
-       VISTA 1: TIENDA
-       ========================================================= */
-    .store-intro {
-      padding: 14px 16px 6px;
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .store-bio {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.35;
-      flex: 1;
-    }
-
-    .rate-pill {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .search-wrap {
-      padding: 10px 16px 8px;
-    }
-
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .search-box:focus-within {
-      border-bottom-color: var(--accent);
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 2px;
-      color: var(--muted);
-      pointer-events: none;
-    }
-
-    .search-input {
-      width: 100%;
-      height: 40px;
-      padding: 0 32px 0 28px;
-      background: transparent;
-      font-size: 14px;
-      color: var(--ink);
-    }
-
-    .search-input::placeholder {
-      color: var(--muted);
-    }
-
-    .search-clear {
-      position: absolute;
-      right: 0;
-      width: 28px;
-      height: 28px;
-      color: var(--muted);
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cat-strip {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding: 6px 16px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .cat-strip::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-tab {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      white-space: nowrap;
-      padding: 4px 0;
-      border-bottom: 2px solid transparent;
-    }
-
-    .cat-tab.active {
-      color: var(--ink);
-      border-bottom-color: var(--accent);
-    }
-
-    .paused-banner {
-      padding: 14px 16px;
-      font-size: 13px;
-      color: var(--warn);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px 12px;
-      padding: 16px 16px 16px;
-    }
-
-    .product-card {
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .product-img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 6px;
-      overflow: hidden;
-      background-color: var(--surface);
-    }
-
-    .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .status-dot-label {
-      font-size: 11px;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .status-ok { color: var(--ok); }
-    .status-low { color: var(--warn); }
-    .status-out { color: var(--danger); }
-
-    .product-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .product-title {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--ink);
-      line-height: 1.3;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .product-usd {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: -0.01em;
-      margin-top: 1px;
-    }
-
-    .product-bs {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent-text);
-    }
-
-    .empty-state {
-      padding: 84px 24px;
-      text-align: center;
-    }
-
-    .empty-title {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .empty-sub {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .watermark-footer {
-      padding: 24px 16px 28px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    /* =========================================================
-       VISTA 2: + PUBLICAR
-       ========================================================= */
-    .multi-photo-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-    }
-
-    .thumb-tile {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 6px;
-      overflow: hidden;
-      background-color: var(--surface);
-    }
-
-    .thumb-tile img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .thumb-remove {
-      position: absolute;
-      top: 4px;
-      right: 4px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background-color: rgba(0, 0, 0, 0.85);
-      color: #FFFFFF;
-      font-size: 15px;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .add-photo-tile {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 6px;
-      background-color: var(--surface);
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    .price-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      align-items: end;
-    }
-
-    .bs-live-line {
-      width: 100%;
-      border-bottom: 1px solid var(--border);
-      padding: 10px 0;
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--accent-text);
-      min-height: 41px;
-      display: flex;
-      align-items: center;
-    }
-
-    .limit-notice {
-      padding-bottom: 20px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .success-view {
-      padding: 20px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-    }
-
-    .success-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .link-display {
-      padding: 14px 0;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .link-display-url {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--accent-text);
-      word-break: break-all;
-    }
-
-    /* =========================================================
-       VISTA 3: MI TIENDA
-       ========================================================= */
-    .profile-hero {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 22px;
-    }
-
-    .avatar-upload-wrap {
-      position: relative;
-      width: 62px;
-      height: 62px;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .avatar-lg {
-      width: 62px;
-      height: 62px;
-      border-radius: 50%;
-      object-fit: cover;
-      background-color: var(--surface);
-      display: block;
-    }
-
-    .avatar-cam-badge {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background-color: var(--accent);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid var(--bg-solid);
-    }
-
-    .profile-hero-info {
-      min-width: 0;
-      flex: 1;
-    }
-
-    .profile-hero-name {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .profile-hero-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .section-block {
-      margin-bottom: 24px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-block:last-child {
-      border-bottom: none;
-    }
+      outline: none;
+    }
+    .input:focus, .textarea:focus, .select:focus { border-bottom-color: var(--accent); }
+    .select option { background: var(--bg-solid); color: var(--text); }
+    .textarea { min-height: 78px; resize: vertical; }
+
+    .cats {
+      display: flex; gap: 8px; overflow-x: auto;
+      padding: 12px 0; scrollbar-width: none;
+    }
+    .cats::-webkit-scrollbar { display: none; }
+    .pill { padding: 7px 13px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; }
+    .pill.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 
     .section-head {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line);
+    }
+    .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+
+    .item-row {
+      display: flex; gap: 12px; align-items: center;
+      padding: 14px 0; border-bottom: 1px solid var(--line); cursor: pointer;
+    }
+    .thumb {
+      width: 72px; height: 72px; border-radius: 12px;
+      object-fit: cover; background: var(--surface-alt); flex-shrink: 0;
+      display: grid; place-items: center; color: var(--muted); font-size: 11px; overflow: hidden;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .item-meta { flex: 1; min-width: 0; }
+    .item-name { font-size: 16px; font-weight: 700; }
+    .item-price { font-size: 14px; font-weight: 700; color: #60a5fa; margin-top: 2px; }
+    body.light .item-price { color: var(--accent); }
+    .item-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+    .status-ok { color: var(--ok); }
+    .status-warn { color: var(--warn); }
+    .status-bad { color: var(--bad); }
+
+    .empty { text-align: center; padding: 48px 16px; color: var(--muted); }
+    .empty strong { display: block; color: var(--text); font-size: 16px; margin-bottom: 6px; }
+
+    .field { margin-top: 14px; }
+    .label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+
+    .photo-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .photo-chip { position: relative; width: 70px; height: 70px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+    .photo-chip img { width: 100%; height: 100%; object-fit: cover; }
+    .photo-chip button {
+      position: absolute; top: 2px; right: 2px; width: 20px; height: 20px;
+      border-radius: 999px; border: none; background: rgba(0,0,0,0.75); color: #fff; font-size: 12px; cursor: pointer;
     }
 
-    .section-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--ink);
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: rgba(6, 7, 10, 0.9); backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line); z-index: 20;
+    }
+    body.light .bottom-nav { background: rgba(255, 255, 255, 0.92); }
+    .bottom-nav-inner {
+      max-width: 540px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); align-items: center;
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-btn {
+      border: none; background: transparent; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      font-size: 12px; font-weight: 600; cursor: pointer; padding: 4px;
+    }
+    .nav-btn.active { color: var(--text); }
+    .nav-plus {
+      width: 44px; height: 44px; border-radius: 999px;
+      background: var(--accent); color: #fff; font-size: 24px; line-height: 1;
+      display: grid; place-items: center; margin: 0 auto;
     }
 
-    .section-meta {
-      font-size: 13px;
-      color: var(--muted);
+    .overlay {
+      display: none; pointer-events: none;
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(4, 5, 8, 0.86); backdrop-filter: blur(10px);
+      overflow-y: auto;
+    }
+    .overlay.open { display: block; pointer-events: auto; }
+    .overlay-panel {
+      max-width: 540px; min-height: 100dvh; margin: 0 auto;
+      background: var(--bg-solid); padding: 20px 18px 40px;
     }
 
-    .store-link-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+    .drawer {
+      display: none; pointer-events: none;
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(0, 0, 0, 0.6);
+    }
+    .drawer.open { display: flex; pointer-events: auto; justify-content: flex-end; }
+    .drawer-box {
+      width: min(330px, 88vw); height: 100%;
+      background: var(--bg-solid); border-left: 1px solid var(--line);
+      padding: 22px 18px; overflow-y: auto;
+    }
+    .drawer-item {
+      width: 100%; text-align: left; border: none; border-bottom: 1px solid var(--line);
+      background: transparent; color: var(--text); padding: 14px 2px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
     }
 
-    .store-link-url {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--accent-text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .carousel { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 12px 0; }
+    .carousel img {
+      width: 100%; max-height: 320px; object-fit: cover; border-radius: 14px;
+      flex-shrink: 0; scroll-snap-align: center;
     }
 
-    .open-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+    .pwd-wrap { position: relative; display: flex; align-items: center; }
+    .pwd-wrap .input { padding-right: 42px; }
+    .eye-btn {
+      position: absolute; right: 2px; border: none; background: transparent;
+      color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; padding: 6px;
     }
 
-    .manage-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
+    .footer-note { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app" id="mainApp">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+        <div style="min-width:0">
+          <div class="brand-title" id="headerStoreName">Catálogo</div>
+          <div class="brand-sub" id="headerShortLink">catalogo.app/mi-tienda</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pro-badge hidden" id="proBadge">PRO</span>
+        <button class="icon-btn" id="openDrawerBtn" type="button" aria-label="Ajustes">☰</button>
+      </div>
+    </header>
 
-    .manage-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    <section id="tabStore">
+      <div class="search-row">
+        <input class="input" id="searchInput" type="search" placeholder="Buscar en el catálogo..." />
+      </div>
+      <div class="cats" id="categoryBar"></div>
+      <div id="maintenanceBanner" class="hidden" style="padding:14px 0;border-bottom:1px solid var(--line);color:var(--warn);font-weight:600;">
+        Tienda en mantenimiento temporal.
+      </div>
+      <div id="productList"></div>
+    </section>
 
-    .manage-item-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-      flex: 1;
-    }
+    <section id="tabPublish" class="hidden">
+      <div class="section-head">
+        <span class="section-title" id="publishTitle">Nuevo producto</span>
+        <button class="btn btn-ghost" id="cancelEditBtn" type="button">Limpiar</button>
+      </div>
+      <form id="productForm">
+        <input type="hidden" id="editId" />
+        <div class="field">
+          <label class="label" for="pName">Nombre</label>
+          <input class="input" id="pName" required placeholder="Ej. Producto" />
+        </div>
+        <div class="field">
+          <label class="label" for="pPrice">Precio</label>
+          <input class="input" id="pPrice" required placeholder="Ej. $15" />
+        </div>
+        <div class="field">
+          <label class="label" for="pCategory">Categoría</label>
+          <input class="input" id="pCategory" placeholder="Ej. General" />
+        </div>
+        <div class="field">
+          <label class="label" for="pStatus">Disponibilidad</label>
+          <select class="select" id="pStatus">
+            <option value="Disponible">Disponible</option>
+            <option value="Pocas unidades">Pocas unidades</option>
+            <option value="Agotado">Agotado</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="label" for="pDelivery">Notas de entrega o retiro</label>
+          <input class="input" id="pDelivery" placeholder="Entrega local o envío coordinado" />
+        </div>
+        <div class="field">
+          <label class="label" for="pDesc">Descripción</label>
+          <textarea class="textarea" id="pDesc" placeholder="Detalles cortos del producto"></textarea>
+        </div>
+        <div class="field">
+          <label class="label">Fotos (1 a 4)</label>
+          <input type="file" id="pPhotos" accept="image/*" multiple />
+          <div class="photo-strip" id="photoPreview"></div>
+        </div>
+        <div class="field" style="display:flex;gap:10px;">
+          <button class="btn btn-primary" type="submit" style="flex:1;">Guardar producto</button>
+        </div>
+      </form>
+    </section>
 
-    .manage-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 6px;
-      object-fit: cover;
-      background-color: var(--surface);
-      flex-shrink: 0;
-    }
+    <section id="tabMyStore" class="hidden">
+      <div class="section-head">
+        <span class="section-title">Mi Tienda</span>
+        <button class="btn btn-ghost" id="openProBtn" type="button">Plan Pro · $4/mes</button>
+      </div>
+      <div class="field">
+        <label class="label" for="storeNameInput">Nombre de la tienda</label>
+        <input class="input" id="storeNameInput" placeholder="Tu tienda" />
+      </div>
+      <div class="field">
+        <label class="label" for="storeSlugInput">Enlace corto</label>
+        <input class="input" id="storeSlugInput" placeholder="mi-tienda" />
+      </div>
+      <div class="item-sub" id="storePreviewUrl" style="margin-top:6px;">Vista previa: catalogo.app/mi-tienda</div>
+      <div class="field" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-primary" id="saveStoreBtn" type="button">Guardar tienda</button>
+        <button class="btn btn-ghost" id="copyStoreLinkBtn" type="button">Copiar enlace</button>
+      </div>
 
-    .manage-info {
-      min-width: 0;
-    }
+      <div class="section-head">
+        <span class="section-title">Vigencia y pagos Pro</span>
+        <span class="item-sub" id="proExpiryLabel">Sin activar</span>
+      </div>
+      <div id="ownerPaymentsList"></div>
+    </section>
 
-    .manage-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+    <div class="footer-note">Creado con Catálogo</div>
+  </div>
 
-    .manage-price {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+  <nav class="bottom-nav" id="bottomNav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="store" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v11H3z"/></svg>
+        Tienda
+      </button>
+      <button class="nav-btn" data-tab="publish" type="button" aria-label="Publicar">
+        <span class="nav-plus">+</span>
+      </button>
+      <button class="nav-btn" data-tab="mystore" type="button">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Mi Tienda
+      </button>
+    </div>
+  </nav>
 
-    .manage-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
+  <!-- Drawer Ajustes -->
+  <aside class="drawer" id="settingsDrawer" aria-hidden="true">
+    <div class="drawer-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);">
+        <strong>Ajustes</strong>
+        <button class="icon-btn" id="closeDrawerBtn" type="button">✕</button>
+      </div>
+      <button class="drawer-item" id="openAuthModalBtn" type="button"><span>Registro / Login</span><span>›</span></button>
+      <button class="drawer-item" id="toggleThemeBtn" type="button"><span>Tema Oscuro / Claro</span><span id="themeState">Oscuro</span></button>
+      <button class="drawer-item" id="openProFromDrawerBtn" type="button"><span>Plan Pro ($4/mes)</span><span>›</span></button>
+      <button class="drawer-item" id="exportJsonBtn" type="button"><span>Respaldar JSON</span><span>↓</span></button>
+      <button class="drawer-item" id="versionTapBtn" type="button"><span>Catálogo v1.0</span><span class="item-sub">Info</span></button>
+    </div>
+  </aside>
 
-    .res-item {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
-    }
+  <!-- Modal Detalle Producto -->
+  <div class="overlay" id="detailModal">
+    <div class="overlay-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);">
+        <strong id="detailTitle">Producto</strong>
+        <button class="icon-btn" id="closeDetailBtn" type="button">✕</button>
+      </div>
+      <div class="carousel" id="detailCarousel"></div>
+      <div class="item-price" id="detailPrice" style="font-size:20px;"></div>
+      <div class="item-sub" id="detailMeta"></div>
+      <p id="detailDesc" style="line-height:1.5;margin-top:14px;"></p>
+      <p id="detailDelivery" class="item-sub"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;">
+        <button class="btn btn-primary" id="copyProductLinkBtn" type="button">Copiar enlace</button>
+        <button class="btn btn-ghost" id="editProductBtn" type="button">Editar</button>
+        <button class="btn btn-danger" id="deleteProductBtn" type="button">Eliminar</button>
+      </div>
+    </div>
+  </div>
 
-    .res-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+  <!-- Modal Cuenta -->
+  <div class="overlay" id="authModal">
+    <div class="overlay-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);">
+        <strong>Cuenta</strong>
+        <button class="icon-btn" id="closeAuthBtn" type="button">✕</button>
+      </div>
+      <div class="field">
+        <label class="label" for="authEmail">Correo</label>
+        <input class="input" id="authEmail" type="email" placeholder="correo@ejemplo.com" />
+      </div>
+      <div class="field">
+        <label class="label" for="authPass">Contraseña</label>
+        <input class="input" id="authPass" type="password" placeholder="••••••••" />
+      </div>
+      <div style="display:flex;gap:8px;margin-top:18px;">
+        <button class="btn btn-primary" id="saveAuthBtn" type="button">Guardar sesión local</button>
+        <button class="btn btn-ghost" id="clearAuthBtn" type="button">Cerrar sesión</button>
+      </div>
+      <p class="item-sub" id="authStatus" style="margin-top:12px;"></p>
+    </div>
+  </div>
 
-    .res-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+  <!-- Modal Plan Pro -->
+  <div class="overlay" id="proModal">
+    <div class="overlay-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);">
+        <strong>Plan Pro · $4/mes</strong>
+        <button class="icon-btn" id="closeProBtn" type="button">✕</button>
+      </div>
+      <p class="item-sub" style="margin-top:12px;">Binance Pay ID y QR listos para configurar. La activación se revisa en el panel privado hasta conectar webhooks.</p>
+      <div class="field">
+        <label class="label" for="binanceIdInput">Binance Pay ID</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input class="input" id="binanceIdInput" placeholder="Pendiente de configurar" />
+          <button class="btn btn-ghost" id="copyBinanceIdBtn" type="button">Copiar</button>
+        </div>
+      </div>
+      <div class="field">
+        <label class="label">QR de Binance Pay</label>
+        <input type="file" id="binanceQrFile" accept="image/*" />
+        <img id="binanceQrPreview" alt="QR Binance Pay" class="hidden" style="width:150px;height:150px;object-fit:contain;margin-top:10px;border-radius:10px;" />
+      </div>
+      <div class="field">
+        <label class="label" for="payRefInput">Referencia de pago</label>
+        <input class="input" id="payRefInput" placeholder="Ej. REF-102938" />
+      </div>
+      <button class="btn btn-primary" id="submitPaymentBtn" type="button" style="margin-top:16px;width:100%;">Enviar pago a verificación</button>
+    </div>
+  </div>
 
-    .res-title {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink);
-    }
+  <!-- Panel Privado #admin -->
+  <div class="overlay" id="adminOverlay">
+    <div class="overlay-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line);">
+        <strong>Panel Administrador</strong>
+        <button class="btn btn-danger" id="lockExitAdminBtn" type="button">Bloquear / Salir</button>
+      </div>
 
-    .res-detail {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* =================================================
+      <div id="adminLoc
